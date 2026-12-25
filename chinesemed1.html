@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>君臣佐使搭配規律｜香料配伍原理與用量實算指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series, in order of use */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts: Traditional Chinese families listed alongside Kiln faces */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape: 2px hand-trimmed paper corners */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss: 2px solid var(--secondary);
+      --label-tracking: 0.14em;
+
+      /* Semantic & interaction tokens */
+      --positive: #3b5938;
+      --warning: #875819;
+      --focus: #9e3b2b;
+      --surface-moss-tint: #e3e9df;
+      --surface-cinnabar-tint: #f2e4e0;
+      --surface-ochre-tint: #efe8da;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      margin: 0 0 var(--space-sm);
+      display: inline-block;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 58ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h3.subsection-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose {
+      max-width: 64ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 64ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .label-code {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .numeral {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Header / Title Block with Kiln Cinnabar Seal Stamp */
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.22em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.2;
+      user-select: none;
+      align-self: start;
+    }
+
+    .hero-lead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Washi-stone panels with 2px sumi left spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card.is-cinnabar {
+      border-left: 2px solid var(--tertiary);
+      background: var(--surface-cinnabar-tint);
+    }
+    .washi-card.is-moss {
+      border-left: var(--rule-moss);
+      background: var(--surface-moss-tint);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Section Dividers & Rhythm */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+    .chapter-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      background: var(--surface-container);
+    }
+    .btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--background);
+    }
+    .btn.is-cinnabar:hover {
+      background: var(--surface-cinnabar-tint);
+    }
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag.is-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--surface-cinnabar-tint);
+    }
+
+    /* Act I: Ratio & Halving Explorer */
+    .explorer-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .explorer-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .tier-bars-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .tier-bar-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 120px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .tier-bar-track {
+      height: 28px;
+      background: var(--background);
+      border: var(--rule-linen);
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .tier-bar-fill {
+      height: 100%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .fill-jun { background-color: var(--data-2); }
+    .fill-chen { background-color: var(--data-1); }
+    .fill-zuo { background-color: var(--data-3); }
+    .fill-shi { background-color: var(--data-4); }
+
+    .halving-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+      white-space: nowrap;
+    }
+
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Act II: Roles & Contexts */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .role-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .role-card:hover {
+      background: var(--surface-container);
+    }
+    .role-card.is-selected {
+      background: var(--surface-container-high);
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .role-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .role-ratio {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .scenario-box {
+      background: var(--surface-container);
+      border-left: var(--rule-moss);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    /* Act III: Interactive Calculator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .calc-controls {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 118px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--tertiary);
+      height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--outline);
+    }
+
+    .calc-results {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .formula-steps {
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .formula-step-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-linen);
+      font-size: 0.9375rem;
+    }
+    .formula-step-line:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Data Table (Kiln rules: 1px sumi above/below header, linen between rows, no vertical rules) */
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.kiln-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.kiln-table tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    table.kiln-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Spice Workbench */
+    .workbench-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .spice-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .spice-chip {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .spice-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .spice-chip.is-assigned {
+      background: var(--surface-moss-tint);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* SVG Chart Container */
+    .chart-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 220px;
+    }
+
+    /* Act IV: Knowledge Check & Philosophy */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--surface-moss-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--surface-cinnabar-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-ok {
+      background: var(--surface-moss-tint);
+      border-left: 2px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-err {
+      background: var(--surface-cinnabar-tint);
+      border-left: 2px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .quote-band {
+      background: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-xl);
+      border-radius: var(--rounded);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .status-msg {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    .footer-source {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries & Responsive */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+      .tier-bar-row { grid-template-columns: 90px minmax(0, 1fr) 90px; }
+    }
+
+    @media (max-width: 820px) {
+      .hero-lead-grid,
+      .two-col-split,
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-block {
+        grid-template-columns: 1fr auto;
+      }
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .tier-bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .input-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="hero-block">
+      <div>
+        <p class="kicker">中醫配伍入饌 · 香料配比原理與實算</p>
+        <h1 class="display">君臣佐使搭配規律</h1>
+        <p class="subhead-moss">從「中樂透」般的反覆試錯，走進倍半遞減的層級秩序——理解原理與換算方法，讓您輕鬆駕馭香料。</p>
+
+        <div class="hero-lead-grid">
+          <div>
+            <p class="prose">香料之道頗為精妙。要從十幾甚至數十種辛香料中配出完美比例，若無章法可循，難度往往如同「中樂透」。即便是技巧嫻熟的老師傅，也常需不斷摸索探求。</p>
+            <p class="prose">然而，當源自中國傳統中醫藥方劑量換算的<strong>「君、臣、佐、使」</strong>配伍原則引入中餐烹飪後，香料調配便有了清晰的骨架與可計算的順序。</p>
+          </div>
+          <div class="washi-card">
+            <span class="label-code">CORE RULE · 倍半規律</span>
+            <div class="value">4 : 2 : 1 : 0.5</div>
+            <p class="note">君料用量為臣料兩倍，臣料為佐料兩倍，佐料為使料兩倍；總香料量約占食材總重的 0.5%–1%。</p>
+          </div>
+        </div>
+      </div>
+      <div class="seal-stamp" aria-label="印記：君臣佐使">君臣佐使</div>
+    </header>
+
+    <!-- Act I: The Principle & The Mechanical Trap -->
+    <section class="chapter-section reveal" id="act-principle">
+      <div class="chapter-header">
+        <span class="kicker">第一章 · 配伍秩序與換算戒律</span>
+        <h2 class="section-title">倍半遞減是層級關係，而非死板的百分比公式</h2>
+        <p class="prose">設計香料配方時，可依烹飪手法、食材屬性與配方效用，選擇<strong>三個級別（實用型）</strong>或<strong>四個級別（精確型）</strong>進行計算。但必須牢記：比例是配伍的思考方式，切忌粗暴地直接當作機械百分比來秤重。</p>
+      </div>
+
+      <div class="explorer-panel">
+        <div class="explorer-top-bar">
+          <div>
+            <span class="label-code">RATIO EXPLORER · 分級模型切換</span>
+            <div class="label-mono" id="explorer-summary-line">四級精確制：合計 7.5 份（精確控味）</div>
+          </div>
+          <div class="btn-row" role="group" aria-label="選擇分級模式">
+            <button type="button" class="btn is-active" id="btn-mode-4" onclick="setPrincipleMode('4-tier')">四級精確制 (4:2:1:0.5)</button>
+            <button type="button" class="btn" id="btn-mode-3" onclick="setPrincipleMode('3-tier')">三級實用制 (4:2:1)</button>
+          </div>
+        </div>
+
+        <div class="tier-bars-grid" id="principle-bars">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="two-col-split">
+          <div class="washi-card is-cinnabar">
+            <span class="label-code">TRAP · 機械百分比誤區</span>
+            <h3 class="subsection-title" id="trap-title">為什麼不能直接套用 53.33%？</h3>
+            <p class="prose-muted" id="trap-desc">在 4 : 2 : 1 : 0.5（合計 7.5 份）的架構中，4 ÷ 7.5 等於 53.33%。若機械地規定「君料必須佔死 53.33%」，忽略食材種類與單味香料的氣味強弱，反而會失去層次、達不到最佳效果。</p>
+          </div>
+          <div class="washi-card is-moss">
+            <span class="label-code">INSIGHT · 正確配伍心法</span>
+            <h3 class="subsection-title">記住「兩倍與減半」的階梯</h3>
+            <p class="prose-muted" id="insight-desc">真正要掌握的是相對比重：君料定調且用量為臣料兩倍，臣料輔佐君料且為佐料兩倍，佐料為使料兩倍。先算出各級別應有區間，再依香料氣味與食材特性靈活微調。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act II: Roles & Culinary Mapping -->
+    <section class="chapter-section reveal" id="act-roles">
+      <div class="chapter-header">
+        <span class="kicker">第二章 · 職責分工與對號入座</span>
+        <h2 class="section-title">君定風格、臣補香氣、佐使調和藥性與藥味</h2>
+        <p class="prose">算清比例之前，必須先明白每一級香料在鍋中所擔負的任務。點擊下方任一角色卡片，查看其配伍職責；再切換料理情境，觀察同一批常見香辛料如何依料理風格「對號入座」。</p>
+      </div>
+
+      <div class="card-grid" id="role-cards-grid">
+        <button type="button" class="role-card is-selected" id="role-card-jun" onclick="selectRole('jun')">
+          <div class="role-head">
+            <span class="role-title">君料</span>
+            <span class="role-ratio">4 份 · 主導</span>
+          </div>
+          <span class="tag is-cinnabar">總體風格定調</span>
+          <p class="prose-muted">確定整鍋配方香氣與口味的總體風格，決定食客入口第一印象的風味方向。</p>
+        </button>
+
+        <button type="button" class="role-card" id="role-card-chen" onclick="selectRole('chen')">
+          <div class="role-head">
+            <span class="role-title">臣料</span>
+            <span class="role-ratio">2 份 · 輔佐</span>
+          </div>
+          <span class="tag">彌補加強香味</span>
+          <p class="prose-muted">彌補並加強君料的香氣表現，讓主調更加飽滿立體，用量約為君料的一半。</p>
+        </button>
+
+        <button type="button" class="role-card" id="role-card-zuo" onclick="selectRole('zuo')">
+          <div class="role-head">
+            <span class="role-title">佐料</span>
+            <span class="role-ratio">1 份 · 調和</span>
+          </div>
+          <span class="tag">藥理調和核心</span>
+          <p class="prose-muted">以藥理效用為主，負責調和君料與臣料的藥性及藥味，避免香氣燥烈單薄。</p>
+        </button>
+
+        <button type="button" class="role-card" id="role-card-shi" onclick="selectRole('shi')">
+          <div class="role-head">
+            <span class="role-title">使料</span>
+            <span class="role-ratio">0.5 份 · 引導</span>
+          </div>
+          <span class="tag">微調收束藥性</span>
+          <p class="prose-muted">四級制中最精微的一環（三級制則併入佐使料），輔助完成整體藥性與餘韻的平衡。</p>
+        </button>
+      </div>
+
+      <div class="scenario-box" id="role-detail-panel">
+        <!-- Updated dynamically when selecting a role or scenario -->
+      </div>
+    </section>
+
+    <!-- Act III: Interactive Dosage Calculator & Workbench -->
+    <section class="chapter-section reveal" id="act-calculator">
+      <div class="chapter-header">
+        <span class="kicker">第三章 · 用量換算實作工具</span>
+        <h2 class="section-title">從食材總重出發：計算「0.5%–1%」香料配比克數</h2>
+        <p class="prose">原則上，配方中所有香料總用量約占烹飪食材總量的 <strong>0.5% 至 1%</strong>。以下試算器預設帶入原文的經典範例（食材總量 100 千克、香料比例 0.5%），您可以直接拖曳滑桿或切換常見鍋量預設值，即時觀看換算過程。</p>
+      </div>
+
+      <div class="calc-layout card-wrapper">
+        <!-- Left: Controls -->
+        <div class="calc-controls">
+          <div class="field-group">
+            <span class="label-code">PRESETS · 常見烹飪批量預設</span>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="applyPreset(100, 0.5, '4-tier', 'practical')">原文範例 (100 kg · 0.5%)</button>
+              <button type="button" class="btn" onclick="applyPreset(50, 0.8, '4-tier', 'exact')">商用滷鍋 (50 kg · 0.8%)</button>
+              <button type="button" class="btn" onclick="applyPreset(3, 0.7, '3-tier', 'exact')">家庭小鍋 (3 kg · 0.7%)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-weight">
+              <span>烹飪食材總量（千克 / kg）</span>
+              <span class="label-mono" id="weight-grams-hint">= 100,000 克</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="slider-weight" min="1" max="200" step="0.5" value="100" oninput="onWeightSliderInput(this.value)">
+              <input type="number" id="input-weight" min="0.5" max="1000" step="0.5" value="100" oninput="onWeightNumberInput(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-pct">
+              <span>香料總用量占食材比例（%）</span>
+              <span class="label-mono">建議區間 0.5% – 1.0%</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="slider-pct" min="0.3" max="1.5" step="0.05" value="0.5" oninput="onPctSliderInput(this.value)">
+              <input type="number" id="input-pct" min="0.1" max="3.0" step="0.05" value="0.5" oninput="onPctNumberInput(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-tier-mode">
+              <span>配伍分級方式</span>
+            </label>
+            <select id="select-tier-mode" onchange="onTierModeChange(this.value)">
+              <option value="4-tier">四級精確制（君 4 : 臣 2 : 佐 1 : 使 0.5 ＝ 7.5 份）</option>
+              <option value="3-tier">三級實用制（君 4 : 臣 2 : 佐使 1 ＝ 7 份）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-rounding-mode">
+              <span>每份克數取整方式</span>
+            </label>
+            <select id="select-rounding-mode" onchange="onRoundingModeChange(this.value)">
+              <option value="practical">實務取整法（如原文 500÷7.5 取約 66 克/份）</option>
+              <option value="exact">精確比例法（保留小數至 0.1 克）</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn is-cinnabar" id="btn-reset-calc" onclick="resetCalculator(this)">重設為原文預設值</button>
+          </div>
+          <div class="status-msg" id="calc-status-msg" aria-live="polite"></div>
+        </div>
+
+        <!-- Right: Live Outputs -->
+        <div class="calc-results">
+          <div class="kpi-strip">
+            <div class="washi-card">
+              <span class="label-code">香料總用量</span>
+              <div class="value" id="kpi-total-spice">500 g</div>
+              <p class="note" id="kpi-total-note">100 kg × 0.5%</p>
+            </div>
+            <div class="washi-card">
+              <span class="label-code">總計份數</span>
+              <div class="value" id="kpi-total-shares">7.5 份</div>
+              <p class="note" id="kpi-shares-note">四級制精確配比</p>
+            </div>
+            <div class="washi-card is-moss">
+              <span class="label-code">每份基準重</span>
+              <div class="value" id="kpi-per-share">66 g</div>
+              <p class="note" id="kpi-share-note">實務取整（精確 66.7 g）</p>
+            </div>
+          </div>
+
+          <!-- Transparent Calculation Breakdown -->
+          <div class="formula-steps" aria-live="polite">
+            <span class="label-code">STEP-BY-STEP · 換算過程還原</span>
+            <div id="formula-steps-list"></div>
+          </div>
+
+          <!-- SVG Visual Proportion Chart -->
+          <div class="chart-box" id="calc-chart-container">
+            <span class="label-code">TIER DISTRIBUTION · 各級重量分配圖</span>
+            <svg id="calc-svg-chart" width="100%" height="185" viewBox="0 0 600 185" role="img" aria-label="君臣佐使各級重量分配長條圖"></svg>
+          </div>
+
+          <!-- Result Table -->
+          <div class="kiln-table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th>配伍級別</th>
+                  <th>份數比例</th>
+                  <th>與上層關係</th>
+                  <th class="num-col">計算克數</th>
+                </tr>
+              </thead>
+              <tbody id="calc-result-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spice Repertoire Assignment Workbench -->
+      <div class="workbench-panel" style="margin-top: var(--space-xl);">
+        <div>
+          <span class="label-code">WORKBENCH · 實戰對號入座筆記</span>
+          <h3 class="subsection-title">挑選常見香辛料填入您的配方清單</h3>
+          <p class="prose-muted">算好克數後，便須依食材特性與香料屬性將合適香料「對號入座」。以下彙整來源收錄的中式常見香辛料（註：各香料的實際級別須依料理主軸靈活判斷，此處提供您規劃記錄與匯出參考）。</p>
+        </div>
+
+        <div class="two-col-split">
+          <div>
+            <label class="field-label" for="select-target-tier" style="margin-bottom: var(--space-xs);">
+              <span>1. 先選擇要填入的級別位置：</span>
+            </label>
+            <select id="select-target-tier" onchange="setActiveWorkbenchTier(this.value)">
+              <option value="jun">填入「君料」（決定總體風格）</option>
+              <option value="chen">填入「臣料」（彌補加強君料）</option>
+              <option value="zuo">填入「佐料 / 佐使料」（調和藥性藥味）</option>
+              <option value="shi">填入「使料」（四級制微調收束）</option>
+            </select>
+
+            <p class="label-mono" style="margin: var(--space-md) 0 var(--space-xs);">2. 點擊下方香料加入或移出該級別：</p>
+            <div class="spice-chip-grid" id="spice-palette-grid"></div>
+          </div>
+
+          <div class="formula-steps">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label-code">MY FORMULA · 配方草案一覽</span>
+              <button type="button" class="btn" onclick="copyFormulaSummary()">複製配方摘要</button>
+            </div>
+            <div id="workbench-summary-list"></div>
+            <div class="status-msg" id="workbench-status-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act IV: Knowledge Check & Culinary Philosophy -->
+    <section class="chapter-section reveal" id="act-philosophy">
+      <div class="chapter-header">
+        <span class="kicker">第四章 · 觀念檢核與香料之道</span>
+        <h2 class="section-title">寧少勿多，寧缺毋濫——香料是助攻手，而非主角</h2>
+        <p class="prose">理解比例與克數之後，更需要回到烹飪的本質：味覺的協調與克制。完成以下三道觀念檢核，確認您已避開常見盲點。</p>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+
+      <div class="quote-band" style="margin-top: var(--space-xl);">
+        <span class="label-code">CLOSING PRINCIPLE · 實踐結語</span>
+        <blockquote class="quote-text">「寧少勿多，寧缺毋濫；香料是最佳助攻手，但並不是主角。實踐中摸索，實踐中總結才是最終道理。」</blockquote>
+        <p class="prose-muted" style="margin-bottom: 0;">前人留下的配伍方法不是一成不變的死規則，誰也不敢說已將香料完全悟透。以君臣佐使為骨架、以倍半遞減為尺度，並在一次次下鍋試味中累積經驗，才是駕馭香料的長久之道。</p>
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      <span>資料來源：柳丁愛香料教室〈君臣佐使搭配規律，明白後讓您輕鬆駕馭香料〉（2022-12-21）</span>
+      <span class="label-mono">傳統中醫配伍原則 · 餐飲香辛料換算指南</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SPICE_CATALOG = [
+      { name: `八角`, group: `芳香主調` },
+      { name: `大紅袍花椒`, group: `椒麻類` },
+      { name: `青花椒`, group: `椒麻類` },
+      { name: `石柱紅辣椒`, group: `辣椒類` },
+      { name: `燈籠辣椒`, group: `辣椒類` },
+      { name: `二荊條 / 子彈頭辣椒`, group: `辣椒類` },
+      { name: `小茴香`, group: `芳香類` },
+      { name: `大茴香`, group: `芳香類` },
+      { name: `月桂葉（香葉）`, group: `芳香類` },
+      { name: `山奈（沙薑）`, group: `芳香藥理` },
+      { name: `砂仁`, group: `芳香藥理` },
+      { name: `草果`, group: `厚重去腥` },
+      { name: `荳蔻 / 草荳蔻`, group: `厚重去腥` },
+      { name: `丁香`, group: `濃烈穿透` },
+      { name: `多香果`, group: `複合芳香` },
+      { name: `香茅`, group: `清香提味` },
+      { name: `甘草`, group: `甘潤調和` },
+      { name: `羅漢果`, group: `甘潤調和` },
+      { name: `當歸`, group: `溫補藥理` },
+      { name: `紅棗`, group: `甘潤調和` }
+    ];
+
+    const ROLE_DETAILS = {
+      jun: {
+        title: `君料：決定配方香氣與口味的「總體風格」`,
+        ratioText: `占比 4 份（倍半階梯頂層，用量為臣料兩倍）`,
+        explanation: `君料是一帖香料配方的定海神針。例如希望成品走向經典五香醇厚，或偏向川味花椒辣椒的鮮麻辛香，都是由君料確立整體輪廓。在四級制（4:2:1:0.5）中，以 100 kg 食材、0.5% 總香料為例，君料占 264 克。`,
+        examples: [
+          { style: `五香滷味示意`, note: `常以八角、小茴香等定出醇厚五香基底（依食材與風味目標調整）` },
+          { style: `麻辣滷味 / 紅油示意`, note: `常以花椒（大紅袍、青花椒）與各類辣椒確立椒麻辣主調` }
+        ]
+      },
+      chen: {
+        title: `臣料：彌補並「加強君料的香味」`,
+        ratioText: `占比 2 份（君料用量 ÷ 2，同時為佐料的兩倍）`,
+        explanation: `單靠君料往往香氣單一或前中後調斷層，臣料的任務就是承接、彌補與放大君料的優勢香氣，讓主風格更厚實。在 500 克總香料的原文範例中，臣料用量為 264 ÷ 2 = 132 克。`,
+        examples: [
+          { style: `五香滷味示意`, note: `可搭配月桂葉（香葉）、山奈、多香果等補齊複合芳香層次` },
+          { style: `麻辣滷味 / 火鍋湯底示意`, note: `可搭配八角、小茴香或香茅、沙薑等，讓麻辣之外仍有厚實底香` }
+        ]
+      },
+      zuo: {
+        title: `佐料（或三級制「佐使料」）：以「藥理效用」為主，調和藥性與藥味`,
+        ratioText: `占比 1 份（臣料用量 ÷ 2；三級制直接以此層收尾）`,
+        explanation: `香辛料同時也是傳統藥材，偏燥、偏寒或氣味過沖都可能影響入口感受。佐料著重於藥理效用，用來中和、柔化君臣料的藥性與藥味，去腥解膩並讓香氣圓潤。原文範例中，佐料用量為 132 ÷ 2 = 66 克。`,
+        examples: [
+          { style: `通用調和示意`, note: `草果、砂仁、荳蔻（去腥解膩、理氣調和）；甘草、紅棗（緩和燥烈）` }
+        ]
+      },
+      shi: {
+        title: `使料：四級精確制的「細微平衡與引導」`,
+        ratioText: `占比 0.5 份（佐料用量 ÷ 2）`,
+        explanation: `按四個級別計算配比更精確；使料份量最少，卻能畫龍點睛、收束整體氣韻與藥性，避免高穿透力香料搶味或留下雜味。原文範例中，使料用量為 66 ÷ 2 = 33 克。（若採實用的三級制，則與佐料合併為 1 份「佐使料」。）`,
+        examples: [
+          { style: `微量收束示意`, note: `如極少量的丁香（穿透力強，過量易搶味）、羅漢果或當歸等微量點綴` }
+        ]
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: `1. 面對 4 : 2 : 1 : 0.5 的配伍比例，為什麼原文提醒「不能直接按 53.33% 機械計算君料」？`,
+        options: [
+          `因為 4 ÷ 7.5 不等於 53.33%，數學算錯了`,
+          `因為比例只是思考與倍半層級的原則，必須結合食材品種與香料屬性靈活運用，太過機械無法達到最佳效果`,
+          `因為君料只能放 10% 以下，放太多會中毒`
+        ],
+        correctIdx: 1,
+        explain: `正確！原文強調 4:2:1:0.5 總額為 7.5 份，君料雖佔 4 份（約 53.33%），但這是配伍方法而非死板百分比；核心在於記住「君是臣兩倍、臣是佐兩倍、佐是使兩倍」，並依食材與香料屬性靈活調整。`
+      },
+      {
+        q: `2. 依據原文計算原則，烹飪 100 千克（100 kg）食材，若採 0.5% 香料總比例並取每份約 66 克，則「臣料」應配多少克？`,
+        options: [
+          `264 克`,
+          `132 克`,
+          `66 克`
+        ],
+        correctIdx: 1,
+        explain: `計算正確！100 千克 × 0.5% = 500 克總香料；除以 7.5 份約為 66 克/份。君料占 4 份 = 264 克；君料為臣料兩倍，故臣料 = 264 ÷ 2 = 132 克。`
+      },
+      {
+        q: `3. 關於三級制（4:2:1）與四級制（4:2:1:0.5）的差異與香料應用態度，下列何者符合原文觀點？`,
+        options: [
+          `四級制較精確、三級制較實用，且用料應「寧少勿多，寧缺毋濫」`,
+          `香料放得越多種類、越多克數越能壓過食材原味`,
+          `香料才是料理的唯一主角，食材只是配角`
+        ],
+        correctIdx: 0,
+        explain: `完全正確！原文明確指出按四個級別計算更精確、按三個級別計算更實用；在追求美味時，香料只是「最佳助攻手」而非主角，務必秉持「寧少勿多，寧缺毋濫」。`
+      }
+    ];
+
+    let appState = {
+      principleMode: `4-tier`,
+      selectedRole: `jun`,
+      weightKg: 100,
+      ratioPct: 0.5,
+      tierMode: `4-tier`,
+      roundingMode: `practical`,
+      activeWorkbenchTier: `jun`,
+      selectedSpices: {
+        jun: [`八角`, `大紅袍花椒`],
+        chen: [`小茴香`, `月桂葉（香葉）`],
+        zuo: [`草果`, `甘草`],
+        shi: [`丁香`]
+      },
+      quizAnswers: {}
+    };
+
+    function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    /* ---------- Act I: Principle Mode Renderer ---------- */
+    function setPrincipleMode(mode) {
+      appState.principleMode = mode;
+      renderPrincipleExplorer();
+      saveAppState();
+    }
+
+    function renderPrincipleExplorer() {
+      const btn4 = document.getElementById(`btn-mode-4`);
+      const btn3 = document.getElementById(`btn-mode-3`);
+      const summaryLine = document.getElementById(`explorer-summary-line`);
+      const barsContainer = document.getElementById(`principle-bars`);
+      const trapTitle = document.getElementById(`trap-title`);
+      const trapDesc = document.getElementById(`trap-desc`);
+
+      if (!barsContainer || !btn4 || !btn3) return;
+
+      const isFour = appState.principleMode === `4-tier`;
+      btn4.classList.toggle(`is-active`, isFour);
+      btn3.classList.toggle(`is-active`, !isFour);
+
+      if (summaryLine) {
+        summaryLine.textContent = isFour
+          ? `四級精確制：合計 7.5 份（君 4 : 臣 2 : 佐 1 : 使 0.5，控味更精確）`
+          : `三級實用制：合計 7 份（君 4 : 臣 2 : 佐使 1，日常配製更實用）`;
+      }
+
+      const rows = isFour
+        ? [
+            { label: `君料`, shares: 4, pct: (4 / 7.5) * 100, cls: `fill-jun`, rel: `基準層（主導風格）` },
+            { label: `臣料`, shares: 2, pct: (2 / 7.5) * 100, cls: `fill-chen`, rel: `君料 × 1/2` },
+            { label: `佐料`, shares: 1, pct: (1 / 7.5) * 100, cls: `fill-zuo`, rel: `臣料 × 1/2` },
+            { label: `使料`, shares: 0.5, pct: (0.5 / 7.5) * 100, cls: `fill-shi`, rel: `佐料 × 1/2` }
+          ]
+        : [
+            { label: `君料`, shares: 4, pct: (4 / 7) * 100, cls: `fill-jun`, rel: `基準層（主導風格）` },
+            { label: `臣料`, shares: 2, pct: (2 / 7) * 100, cls: `fill-chen`, rel: `君料 × 1/2` },
+            { label: `佐使料`, shares: 1, pct: (1 / 7) * 100, cls: `fill-zuo`, rel: `臣料 × 1/2（合併調和）` }
+          ];
+
+      barsContainer.innerHTML = rows.map(function(r) {
+        const barWidth = (r.shares / 4) * 100;
+        return `
+          <div class="tier-bar-row">
+            <div>
+              <strong>${r.label}</strong>
+              <span class="label-mono"> (${r.shares} 份)</span>
+            </div>
+            <div class="tier-bar-track">
+              <div class="tier-bar-fill ${r.cls}" style="width: ${barWidth}%;"></div>
+              <span class="halving-badge">${r.rel}</span>
+            </div>
+            <div class="label-mono" style="text-align: right;">佔比約 ${r.pct.toFixed(1)}%</div>
+          </div>
+        `;
+      }).join(``);
+
+      if (trapTitle && trapDesc) {
+        if (isFour) {
+          trapTitle.textContent = `為什麼不能直接套用 53.33%？`;
+          trapDesc.textContent = `在 4 : 2 : 1 : 0.5（合計 7.5 份）的架構中，4 ÷ 7.5 等於 53.33%。若機械地規定「君料必須佔死 53.33%」，忽略食材種類與單味香料的氣味強弱，反而會失去層次、達不到最佳效果。`;
+        } else {
+          trapTitle.textContent = `為什麼不能直接套用 57.1%？`;
+          trapDesc.textContent = `在三級制 4 : 2 : 1（合計 7 份）的架構中，4 ÷ 7 約等於 57.14%。三級制雖然更實用，但仍只是「君＝2臣、臣＝2佐使」的配伍階梯，絕非機械套死克數。`;
+        }
+      }
+    }
+
+    /* ---------- Act II: Role Selection Renderer ---------- */
+    function selectRole(roleKey) {
+      appState.selectedRole = roleKey;
+      renderRoleDetail();
+      saveAppState();
+    }
+
+    function renderRoleDetail() {
+      const keys = [`jun`, `chen`, `zuo`, `shi`];
+      keys.forEach(function(k) {
+        const card = document.getElementById(`role-card-` + k);
+        if (card) card.classList.toggle(`is-selected`, k === appState.selectedRole);
+      });
+
+      const panel = document.getElementById(`role-detail-panel`);
+      const detail = ROLE_DETAILS[appState.selectedRole];
+      if (!panel || !detail) return;
+
+      const exampleHtml = detail.examples.map(function(ex) {
+        return `<li><strong>${ex.style}：</strong>${ex.note}</li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <span class="label-code">ROLE BRIEF · 角色詳解</span>
+        <h3 class="subsection-title" style="margin-top: var(--space-xs);">${detail.title}</h3>
+        <p class="label-mono" style="margin: 0 0 var(--space-sm); color: var(--secondary);">${detail.ratioText}</p>
+        <p class="prose">${detail.explanation}</p>
+        <div style="border-top: var(--rule-linen); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+          <span class="label-mono">常見香辛料對號入座示意（實務依食材與口味微調）：</span>
+          <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); color: var(--on-surface-variant); font-size: 0.9375rem;">
+            ${exampleHtml}
+          </ul>
+        </div>
+      `;
+    }
+
+    /* ---------- Act III: Calculator Logic ---------- */
+    function onWeightSliderInput(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        appState.weightKg = num;
+        const numInput = document.getElementById(`input-weight`);
+        if (numInput) numInput.value = num;
+        updateCalculator();
+        saveAppState();
+      }
+    }
+
+    function onWeightNumberInput(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 0.1) {
+        appState.weightKg = Math.min(1000, num);
+        const slider = document.getElementById(`slider-weight`);
+        if (slider) slider.value = Math.min(200, appState.weightKg);
+        updateCalculator();
+        saveAppState();
+      }
+    }
+
+    function onPctSliderInput(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        appState.ratioPct = num;
+        const numInput = document.getElementById(`input-pct`);
+        if (numInput) numInput.value = num;
+        updateCalculator();
+        saveAppState();
+      }
+    }
+
+    function onPctNumberInput(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 0.05) {
+        appState.ratioPct = Math.min(5, num);
+        const slider = document.getElementById(`slider-pct`);
+        if (slider) slider.value = Math.min(1.5, appState.ratioPct);
+        updateCalculator();
+        saveAppState();
+      }
+    }
+
+    function onTierModeChange(val) {
+      appState.tierMode = val;
+      updateCalculator();
+      renderWorkbenchSummary();
+      saveAppState();
+    }
+
+    function onRoundingModeChange(val) {
+      appState.roundingMode = val;
+      updateCalculator();
+      saveAppState();
+    }
+
+    function applyPreset(weightKg, ratioPct, tierMode, roundingMode) {
+      appState.weightKg = weightKg;
+      appState.ratioPct = ratioPct;
+      appState.tierMode = tierMode;
+      appState.roundingMode = roundingMode;
+      syncInputsFromState();
+      updateCalculator();
+      renderWorkbenchSummary();
+      const msg = document.getElementById(`calc-status-msg`);
+      if (msg) msg.textContent = `已套用預設：食材 ${weightKg} 千克、比例 ${ratioPct}%。`;
+      saveAppState();
+    }
+
+    function resetCalculator(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設為原文預設值`;
+      applyPreset(100, 0.5, `4-tier`, `practical`);
+    }
+
+    function syncInputsFromState() {
+      const sw = document.getElementById(`slider-weight`);
+      const iw = document.getElementById(`input-weight`);
+      const sp = document.getElementById(`slider-pct`);
+      const ip = document.getElementById(`input-pct`);
+      const stm = document.getElementById(`select-tier-mode`);
+      const srm = document.getElementById(`select-rounding-mode`);
+
+      if (sw) sw.value = Math.min(200, appState.weightKg);
+      if (iw) iw.value = appState.weightKg;
+      if (sp) sp.value = Math.min(1.5, appState.ratioPct);
+      if (ip) ip.value = appState.ratioPct;
+      if (stm) stm.value = appState.tierMode;
+      if (srm) srm.value = appState.roundingMode;
+    }
+
+    function formatGrams(val, forceDecimal) {
+      if (forceDecimal) {
+        return val.toFixed(1) + ` g`;
+      }
+      return Math.round(val) + ` g`;
+    }
+
+    function computeTiersData() {
+      const weightGrams = appState.weightKg * 1000;
+      const totalSpiceGrams = weightGrams * (appState.ratioPct / 100);
+      const isFour = appState.tierMode === `4-tier`;
+      const totalShares = isFour ? 7.5 : 7;
+      const exactPerShare = totalSpiceGrams / totalShares;
+
+      const usePracticalFloor = appState.roundingMode === `practical` && exactPerShare >= 10;
+      const perShare = usePracticalFloor ? Math.floor(exactPerShare) : exactPerShare;
+      const isDecimal = !usePracticalFloor;
+
+      const junG = perShare * 4;
+      const chenG = junG / 2;
+      const zuoG = chenG / 2;
+      const shiG = isFour ? zuoG / 2 : 0;
+
+      const tiers = isFour
+        ? [
+            { key: `jun`, name: `君料`, shares: 4, relation: `4 × 每份基準`, grams: junG, colorVar: `var(--data-2)` },
+            { key: `chen`, name: `臣料`, shares: 2, relation: `君料 ÷ 2`, grams: chenG, colorVar: `var(--data-1)` },
+            { key: `zuo`, name: `佐料`, shares: 1, relation: `臣料 ÷ 2`, grams: zuoG, colorVar: `var(--data-3)` },
+            { key: `shi`, name: `使料`, shares: 0.5, relation: `佐料 ÷ 2`, grams: shiG, colorVar: `var(--data-4)` }
+          ]
+        : [
+            { key: `jun`, name: `君料`, shares: 4, relation: `4 × 每份基準`, grams: junG, colorVar: `var(--data-2)` },
+            { key: `chen`, name: `臣料`, shares: 2, relation: `君料 ÷ 2`, grams: chenG, colorVar: `var(--data-1)` },
+            { key: `zuo`, name: `佐使料`, shares: 1, relation: `臣料 ÷ 2`, grams: zuoG, colorVar: `var(--data-3)` }
+          ];
+
+      return {
+        weightGrams: weightGrams,
+        totalSpiceGrams: totalSpiceGrams,
+        isFour: isFour,
+        totalShares: totalShares,
+        exactPerShare: exactPerShare,
+        perShare: perShare,
+        usePracticalFloor: usePracticalFloor,
+        isDecimal: isDecimal,
+        tiers: tiers
+      };
+    }
+
+    function updateCalculator() {
+      const data = computeTiersData();
+
+      const hint = document.getElementById(`weight-grams-hint`);
+      if (hint) hint.textContent = `= ${Math.round(data.weightGrams).toLocaleString(`zh-Hant`)} 克`;
+
+      const kpiTotal = document.getElementById(`kpi-total-spice`);
+      const kpiTotalNote = document.getElementById(`kpi-total-note`);
+      const kpiShares = document.getElementById(`kpi-total-shares`);
+      const kpiSharesNote = document.getElementById(`kpi-shares-note`);
+      const kpiPer = document.getElementById(`kpi-per-share`);
+      const kpiPerNote = document.getElementById(`kpi-share-note`);
+
+      if (kpiTotal) kpiTotal.textContent = `${data.totalSpiceGrams.toFixed(data.totalSpiceGrams < 20 ? 1 : 0)} g`;
+      if (kpiTotalNote) kpiTotalNote.textContent = `${appState.weightKg} kg × ${appState.ratioPct}%`;
+      if (kpiShares) kpiShares.textContent = `${data.totalShares} 份`;
+      if (kpiSharesNote) kpiSharesNote.textContent = data.isFour ? `4 : 2 : 1 : 0.5 四級制` : `4 : 2 : 1 三級制`;
+      if (kpiPer) kpiPer.textContent = data.usePracticalFloor ? `${data.perShare} g` : `${data.perShare.toFixed(1)} g`;
+      if (kpiPerNote) {
+        kpiPerNote.textContent = data.usePracticalFloor
+          ? `實務取整（精確 ${data.exactPerShare.toFixed(1)} g）`
+          : `精確比例計算`;
+      }
+
+      const stepsList = document.getElementById(`formula-steps-list`);
+      if (stepsList) {
+        const totalStr = data.totalSpiceGrams.toFixed(data.totalSpiceGrams < 20 ? 1 : 0);
+        const perStr = data.usePracticalFloor ? data.perShare : data.perShare.toFixed(1);
+        const tierLines = data.tiers.map(function(t, idx) {
+          const gStr = formatGrams(t.grams, data.isDecimal);
+          const calcExpr = idx === 0
+            ? `4 × ${perStr} 克`
+            : `${formatGrams(data.tiers[idx - 1].grams, data.isDecimal).replace(` g`, ``)} 克 ÷ 2`;
+          return `
+            <div class="formula-step-line">
+              <span>${idx + 3}. ${t.name}（${t.shares} 份）</span>
+              <span class="label-mono">${calcExpr} ＝ <strong>${gStr}</strong></span>
+            </div>
+          `;
+        }).join(``);
+
+        stepsList.innerHTML = `
+          <div class="formula-step-line">
+            <span>1. 食材總重 × 香料占比</span>
+            <span class="label-mono">${appState.weightKg} 千克 × ${appState.ratioPct}% ＝ <strong>${totalStr} 克</strong></span>
+          </div>
+          <div class="formula-step-line">
+            <span>2. 除以總份數得每份基準</span>
+            <span class="label-mono">${totalStr} 克 ÷ ${data.totalShares} 份 ≈ <strong>${perStr} 克/份</strong></span>
+          </div>
+          ${tierLines}
+        `;
+      }
+
+      const tbody = document.getElementById(`calc-result-tbody`);
+      if (tbody) {
+        tbody.innerHTML = data.tiers.map(function(t) {
+          return `
+            <tr>
+              <td><strong>${t.name}</strong></td>
+              <td class="label-mono">${t.shares} 份</td>
+              <td>${t.relation}</td>
+              <td class="num-col"><strong>${formatGrams(t.grams, data.isDecimal)}</strong></td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      renderCalcSvg(data);
+      renderWorkbenchSummary();
+    }
+
+    function renderCalcSvg(data) {
+      const svg = document.getElementById(`calc-svg-chart`);
+      if (!svg) return;
+
+      const maxG = Math.max(data.tiers[0].grams, 0.001);
+      const startX = 96;
+      const maxBarW = 380;
+      const rowH = 38;
+      const topPad = 18;
+
+      let markup = ``;
+      data.tiers.forEach(function(t, i) {
+        const y = topPad + i * rowH;
+        const w = Math.max(6, (t.grams / maxG) * maxBarW);
+        const valText = formatGrams(t.grams, data.isDecimal);
+        markup += `
+          <text x="8" y="${y + 18}" fill="var(--on-surface)" font-size="14" font-weight="600" font-family="var(--font-body)">${t.name}</text>
+          <text x="58" y="${y + 18}" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-label)">${t.shares}份</text>
+          <rect x="${startX}" y="${y + 4}" width="${maxBarW}" height="20" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+          <rect x="${startX}" y="${y + 4}" width="${w}" height="20" fill="${t.colorVar}" />
+          <text x="${startX + w + 10}" y="${y + 18}" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-label)">${valText}</text>
+        `;
+      });
+
+      const baseLineY = topPad + data.tiers.length * rowH + 6;
+      markup += `<line x1="${startX}" y1="${baseLineY}" x2="${startX + maxBarW}" y2="${baseLineY}" stroke="var(--outline)" stroke-width="1" />`;
+      markup += `<text x="${startX}" y="${baseLineY + 16}" fill="var(--secondary)" font-size="11" font-family="var(--font-label)">倍半遞減尺度：每降一級減半（÷2）</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    /* ---------- Spice Workbench ---------- */
+    function setActiveWorkbenchTier(tier) {
+      appState.activeWorkbenchTier = tier;
+      renderSpicePalette();
+      saveAppState();
+    }
+
+    function toggleSpiceInTier(spiceName) {
+      const tier = appState.activeWorkbenchTier;
+      if (!appState.selectedSpices[tier]) {
+        appState.selectedSpices[tier] = [];
+      }
+      const list = appState.selectedSpices[tier];
+      const idx = list.indexOf(spiceName);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.push(spiceName);
+      }
+      renderSpicePalette();
+      renderWorkbenchSummary();
+      saveAppState();
+    }
+
+    function renderSpicePalette() {
+      const grid = document.getElementById(`spice-palette-grid`);
+      const sel = document.getElementById(`select-target-tier`);
+      if (!grid) return;
+      if (sel) sel.value = appState.activeWorkbenchTier;
+
+      const activeList = appState.selectedSpices[appState.activeWorkbenchTier] || [];
+
+      grid.innerHTML = SPICE_CATALOG.map(function(sp) {
+        const isAssigned = activeList.indexOf(sp.name) >= 0;
+        const safeName = sp.name.replace(/["<>]/g, ``);
+        return `
+          <button type="button" class="spice-chip ${isAssigned ? `is-assigned` : ``}" data-spice="${safeName}" onclick="toggleSpiceInTier(this.dataset.spice)">
+            <span>${sp.name}</span>
+            <span class="label-mono">${isAssigned ? `✓` : `+`}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderWorkbenchSummary() {
+      const container = document.getElementById(`workbench-summary-list`);
+      if (!container) return;
+
+      const data = computeTiersData();
+      container.innerHTML = data.tiers.map(function(t) {
+        const chosen = appState.selectedSpices[t.key] || [];
+        const chosenText = chosen.length > 0 ? chosen.join(`、`) : `尚未指定香料`;
+        const gText = formatGrams(t.grams, data.isDecimal);
+        return `
+          <div class="formula-step-line" style="flex-direction: column; align-items: flex-start; gap: var(--space-xs);">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: baseline;">
+              <strong>${t.name}（總重 ${gText}）</strong>
+              <span class="label-mono">${t.shares} 份</span>
+            </div>
+            <span style="color: ${chosen.length > 0 ? `var(--secondary)` : `var(--on-surface-variant)`}; font-size: 0.875rem;">${chosenText}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function copyFormulaSummary() {
+      const data = computeTiersData();
+      const lines = [
+        `【君臣佐使香料配方試算摘要】`,
+        `食材總量：${appState.weightKg} kg｜香料占比：${appState.ratioPct}%｜總香料：${data.totalSpiceGrams.toFixed(1)} g`,
+        `分級制度：${data.isFour ? `四級制 (4:2:1:0.5)` : `三級制 (4:2:1)`}`
+      ];
+      data.tiers.forEach(function(t) {
+        const chosen = (appState.selectedSpices[t.key] || []).join(`、`) || `待定`;
+        lines.push(`- ${t.name}（${t.shares}份）：${formatGrams(t.grams, data.isDecimal)}｜配置：${chosen}`);
+      });
+      const text = lines.join(`\n`);
+
+      const msgEl = document.getElementById(`workbench-status-msg`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (msgEl) msgEl.textContent = `已複製完整配方摘要至剪貼簿。`;
+        }).catch(function() {
+          if (msgEl) msgEl.textContent = `您的瀏覽器環境限制剪貼簿存取，請直接參考上方數值記錄。`;
+        });
+      } else {
+        if (msgEl) msgEl.textContent = `請直接抄寫上方試算結果作為烹飪參考。`;
+      }
+    }
+
+    /* ---------- Act IV: Knowledge Check ---------- */
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map(function(item, qIdx) {
+        const userAns = appState.quizAnswers[qIdx];
+        const hasAnswered = userAns !== undefined;
+        const isRight = hasAnswered && userAns === item.correctIdx;
+
+        const optsHtml = item.options.map(function(opt, oIdx) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (oIdx === item.correctIdx) cls += ` is-correct`;
+            else if (oIdx === userAns) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        return `
+          <div class="quiz-card">
+            <h3 class="subsection-title" style="margin: 0;">${item.q}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback ${hasAnswered ? `is-visible` : ``} ${isRight ? `is-ok` : `is-err`}">
+              ${hasAnswered ? (isRight ? item.explain : `再想一想！${item.explain}`) : ``}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* ---------- Scroll Reveals ---------- */
+    function setupScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      els.forEach(function(el) { observer.observe(el); });
+    }
+
+    /* ---------- Initialization ---------- */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.principleMode === `string`) appState.principleMode = saved.principleMode;
+            if (typeof saved.selectedRole === `string`) appState.selectedRole = saved.selectedRole;
+            if (typeof saved.weightKg === `number`) appState.weightKg = saved.weightKg;
+            if (typeof saved.ratioPct === `number`) appState.ratioPct = saved.ratioPct;
+            if (typeof saved.tierMode === `string`) appState.tierMode = saved.tierMode;
+            if (typeof saved.roundingMode === `string`) appState.roundingMode = saved.roundingMode;
+            if (typeof saved.activeWorkbenchTier === `string`) appState.activeWorkbenchTier = saved.activeWorkbenchTier;
+            if (saved.selectedSpices && typeof saved.selectedSpices === `object`) appState.selectedSpices = saved.selectedSpices;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          /* Fall back cleanly to default state */
+        }
+      }
+
+      syncInputsFromState();
+      renderPrincipleExplorer();
+      renderRoleDetail();
+      updateCalculator();
+      renderSpicePalette();
+      renderWorkbenchSummary();
+      renderQuiz();
+      setupScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
